@@ -6,13 +6,9 @@
 
 `default_nettype none
 
-parameter LOGO_SIZE = 128;  // Size of the logo in pixels
-parameter DISPLAY_WIDTH = 640;  // VGA display width
-parameter DISPLAY_HEIGHT = 480;  // VGA display height
-
 `define COLOR_WHITE 3'd7
 
-module tt_um_vga_example (
+module tt_um_GauthamNandi_testproject (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -22,6 +18,10 @@ module tt_um_vga_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+
+  localparam LOGO_SIZE = 128;  // Size of the logo in pixels
+  localparam DISPLAY_WIDTH = 640;
+  localparam DISPLAY_HEIGHT = 480;
 
   // VGA signals
   wire hsync;
@@ -45,7 +45,7 @@ module tt_um_vga_example (
   assign uio_oe  = 0;
 
   // Suppress unused signals warning
-  wire _unused_ok = &{ena, ui_in[7:1], uio_in};
+  wire _unused_ok = &{ena, ui_in[7:2], uio_in};
 
   reg [9:0] prev_y;
 
@@ -104,6 +104,7 @@ module tt_um_vga_example (
   // Bouncing logic
   always @(posedge clk) begin
     if (~rst_n) begin
+      prev_y <= 0;
       logo_left <= 200;
       logo_top <= 200;
       dir_y <= 0;

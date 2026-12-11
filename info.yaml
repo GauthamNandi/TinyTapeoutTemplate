@@ -4,7 +4,7 @@ project:
   title:        "TestProject"      # Project title
   author:       "GauthamNandi"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "meow"      # One line description of what your project does
+  description:  "VGA bouncing bitmap with tiling and color controls" # One line description
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     25175000       # Clock frequency in Hz (or 0 if not applicable)
 
@@ -16,7 +16,7 @@ project:
   
   # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
   source_files:
-    - "project.v"
+    - "tt_um_GauthamNandi_testproject.v"
     - "hvsync_generator.v"
     - "palette.v"
     - "bitmap_rom.v"
@@ -24,8 +24,8 @@ project:
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
+  ui[0]: "Tile bitmap across the display"
+  ui[1]: "Enable changing colors"
   ui[2]: ""
   ui[3]: ""
   ui[4]: ""

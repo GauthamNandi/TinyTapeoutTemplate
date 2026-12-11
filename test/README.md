@@ -5,8 +5,14 @@ See below to get started or for more information, check the [website](https://ti
 
 ## Setting up
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+The [Makefile](Makefile) lists all four design sources, and [tb.v](tb.v)
+instantiates `tt_um_GauthamNandi_testproject` for both RTL and gate-level simulation.
+
+Install the dependencies from `requirements.txt` and make sure Icarus Verilog
+and GNU Make are available. The tests exercise all four settings of the tiling
+and color inputs. They check sync pulses, blanking, unused outputs, rendered
+pixels, and movement over three frames. Expected images are calculated from the
+checked-in bitmap data; no separate reference-image download is needed.
 
 ## How to run
 
@@ -31,6 +37,13 @@ make -B FST=
 ```
 
 This will generate `tb.vcd` instead of `tb.fst`.
+
+Rendered frames are saved in `output/`. A pixel mismatch also saves an expected
+image and a difference image there. To check the test result explicitly, run:
+
+```sh
+python -m cocotb_tools.check_results results.xml
+```
 
 ## How to view the waveform file
 
